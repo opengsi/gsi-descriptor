@@ -1,4 +1,5 @@
 *.o
 gsi-calc
 out.tsv
+out-public.tsv
 __pycache__/

@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""C++ 계산기 출력(`out.tsv`) 을 2014 `output.sdf` 와 대조한다.
+"""계산기 출력을 기준값과 대조한다.
 
-    python3 -I verify.py [태그,태그,...]
+    python3 -I verify.py [--set 2014|public] [태그,태그,...]
 
-태그를 주면 그것만 본다. 안 주면 `out.tsv` 에 있는 태그 전부다.
-허용오차는 절대 1e-5 와 상대 1e-5 중 큰 쪽이다 — 2014 출력이 소수 여섯째
+기준값은 두 벌이다 (`data/` 아래).
+  2014   `tempSDF.sdf` 176 개와 그 출력. 기본값. 계산 결과는 `out.tsv`.
+  public `input.sdf` 204 개와 그 출력. 계산 결과는 `out-public.tsv`.
+
+태그를 주면 그것만 본다. 안 주면 출력에 있는 태그 전부다.
+허용오차는 절대 1e-5 와 상대 1e-5 중 큰 쪽이다 — 기준값이 소수 여섯째
 자리까지만 찍기 때문이다.
 
 Copyright 2014-2026 Young-Mook Kang <ymkang@magic.ai.kr>
@@ -18,8 +22,10 @@ import sys
 
 # 저장소 뿌리 — 이 파일이 있는 곳
 ROOT = os.path.dirname(os.path.abspath(__file__))
-TSV = ROOT + "/out.tsv"
-REF = ROOT + "/data/2014/output.sdf"
+SETS = {
+    "2014":   (ROOT + "/out.tsv",        ROOT + "/data/2014/output.sdf"),
+    "public": (ROOT + "/out-public.tsv", ROOT + "/data/public/reference.sdf"),
+}
 LIMIT = 12
 
 
@@ -60,7 +66,16 @@ def _same(v, ref):
 
 
 def main():
-    only = set(sys.argv[1].split(",")) if len(sys.argv) > 1 else None
+    args = sys.argv[1:]
+    name = "2014"
+    if args and args[0] == "--set":
+        if len(args) < 2 or args[1] not in SETS:
+            print("쓰기: verify.py [--set %s] [태그,...]" % "|".join(SETS))
+            return 2
+        name, args = args[1], args[2:]
+    global TSV, REF
+    TSV, REF = SETS[name]
+    only = set(args[0].split(",")) if args else None
     mine = collections.defaultdict(dict)
     for line in open(TSV, encoding="utf-8"):
         k, tag, val = line.rstrip("\n").split("\t")
@@ -88,7 +103,7 @@ def main():
             if mm is None:
                 continue
             r = mm.group(1)
-            if r.strip() == "" or (k, tag) in GARBAGE:
+            if r.strip() == "" or (name == "2014" and (k, tag) in GARBAGE):
                 continue                      # 빈 칸·재현 불가 칸은 못 댄다
             fv, fr = _num(v), _num(r)
             if fv is None or fr is None:

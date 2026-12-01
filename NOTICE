@@ -21,4 +21,15 @@ https://github.com/opengsi
     2014 년에 같은 저작권자가 만든 소프트웨어의 입력(`tempSDF.sdf`) 과
     출력(`output.sdf`). 판정 기준이므로 고치지 않고 그대로 둔다.
 
+`data/public/`
+    `input.sdf` 의 구조는 PubChem (미국 국립보건원 NCBI) 에서 받은 것이다.
+    PubChem 자료는 저작권 제한이 없다. 형식전하를 원자 블록에 옮겨 적은
+    것 말고는 받은 그대로다.
+
+        https://pubchem.ncbi.nlm.nih.gov/
+
+    `reference.sdf` 는 그 구조를 위 2014 년 소프트웨어에 넣어 2026 년에
+    받은 출력이다. 저작권자는 위와 같다. 역시 판정 기준이므로 고치지
+    않는다.
+
 연락처는 ymkang@magic.ai.kr 이다.
