@@ -1,8 +1,8 @@
 // 디스크립터 계산기 — 2014 소프트웨어 3.0 (2014) 출력 재현.
 //
-//     gsi-calc <입력.sdf> [출력.tsv]
-//     gsi-calc --dump-rings <입력.sdf> [출력.tsv]
-//     gsi-calc --dump-types <입력.sdf> [출력.tsv]
+//     gsi-descriptors-calc <입력.sdf> [출력.tsv]
+//     gsi-descriptors-calc --dump-rings <입력.sdf> [출력.tsv]
+//     gsi-descriptors-calc --dump-types <입력.sdf> [출력.tsv]
 //
 // 출력은 `레코드번호<TAB>태그<TAB>값` 세 열이다. 저장소의 검증
 // 스크립트가 이것을 2014 `output.sdf` 와 대조한다.

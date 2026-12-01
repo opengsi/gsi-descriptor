@@ -1,4 +1,4 @@
 *.o
-gsi-calc
+gsi-descriptors-calc
 out.tsv
 __pycache__/

@@ -1,4 +1,4 @@
-# gsi-calc
+# gsi-descriptors
 
 2014 소프트웨어 3.0 (2014) 의 분자 디스크립터 계산을 C++17 로 구현한 계산기다.
 SDF 를 읽어 디스크립터 **3,403종** 을 계산하고, 그 값은 2014 년 2014 소프트웨어
@@ -12,7 +12,7 @@ SDF 를 읽어 디스크립터 **3,403종** 을 계산하고, 그 값은 2014 �
 ## 빌드
 
 ```sh
-make                 # g++ (C++17) — 결과는 ./gsi-calc
+make                 # g++ (C++17) — 결과는 ./gsi-descriptors-calc
 make clean
 ```
 
@@ -22,7 +22,7 @@ g++ 13.3 에서 경고 없이 빌드된다. `Makefile` 은 헤더 의존성을 �
 ## 사용
 
 ```sh
-./gsi-calc 입력.sdf [출력.tsv]      # 출력 파일을 안 주면 표준 출력
+./gsi-descriptors-calc 입력.sdf [출력.tsv]      # 출력 파일을 안 주면 표준 출력
 ```
 
 - **입력** — MDL SDF (V2000). 레코드는 `$$$$` 로 끊고 `V2000` 이 있는
@@ -45,8 +45,8 @@ g++ 13.3 에서 경고 없이 빌드된다. `Makefile` 은 헤더 의존성을 �
 ### 진단용 출력
 
 ```sh
-./gsi-calc --dump-rings 입력.sdf [출력.tsv]   # 고리마다 고리 등급
-./gsi-calc --dump-types 입력.sdf [출력.tsv]   # 원자마다 타입 코드·이온화 상태·전하 등
+./gsi-descriptors-calc --dump-rings 입력.sdf [출력.tsv]   # 고리마다 고리 등급
+./gsi-descriptors-calc --dump-types 입력.sdf [출력.tsv]   # 원자마다 타입 코드·이온화 상태·전하 등
 ```
 
 출력 태그로는 드러나지 않는 중간값이다. 디스크립터가 어긋날 때 원인을
@@ -63,7 +63,7 @@ g++ 13.3 에서 경고 없이 빌드된다. `Makefile` 은 헤더 의존성을 �
 | 3D MoRSE | 217 | BCUT | 80 |
 | 3D 자기상관 (`3D_AUTO_*`) | 154 | 그 밖 — SlogP·SMR·VSA, MPEOE 전하, Chi, Kier, 위상·정보 지수, CPSA, 생성열, 폭굉, 결정밀도 등 | 488 |
 
-전체 목록은 `./gsi-calc data/2014/tempSDF.sdf | cut -f2 | sort -u`
+전체 목록은 `./gsi-descriptors-calc data/2014/tempSDF.sdf | cut -f2 | sort -u`
 로 볼 수 있다.
 
 ## 검증
@@ -72,7 +72,7 @@ g++ 13.3 에서 경고 없이 빌드된다. `Makefile` 은 헤더 의존성을 �
 과 그 출력(`output.sdf`) 이 있다. 이 출력이 판정 기준이다.
 
 ```sh
-./gsi-calc data/2014/tempSDF.sdf out.tsv
+./gsi-descriptors-calc data/2014/tempSDF.sdf out.tsv
 python3 -I verify.py              # 전부
 python3 -I verify.py 태그,태그    # 일부만
 ```
