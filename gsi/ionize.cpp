@@ -150,14 +150,13 @@ IonCtx ionize(const Mol& m, const TypeCodes& tc) {
         ion_charge[sO[0]] = -1;
         code[dO[0]] = code[sO[0]] = 0x7a;
       }
-    } else if (el == "S" && deg(i) == 1 && !nb.empty()) {   // 싸이오페놀
-      const int x = nb[0];
-      if (m.order(i, x) == 1 &&
-          (m.arclass(x) == 1 || m.arclass(x) == 3 || m.auxclass(x) == 1)) {
-        ion_charge[i] = -1;
-        code[i] = 0x70;
-      }
     }
+    // 말단 싸이올(S–H)은 음이온으로 두지 않는다. 2014 출력에는 싸이올이
+    // 들어 있는 분자가 없어 오랫동안 판정할 수 없었는데, 공개 세트의
+    // 싸이오페놀에서 2014 소프트웨어는 이 S 를 **전하기로 세지 않는다**
+    // (`2D_VSA_chargable_groups` 가 0 이고 CATS 의 Neg 도 전부 0 이다).
+    // 방향족에 붙은 싸이올 하나로 확인한 것이라, 지방족 싸이올이 어떻게
+    // 되는지는 아직 모른다.
 
     if ((el == "P" || el == "As") && deg(i) > 1) {     // 인산·아르손산
       std::vector<int> dO, sO;
