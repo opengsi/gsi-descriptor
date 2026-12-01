@@ -126,30 +126,63 @@ sh check.sh                                 # 둘 다 한 번에
 
 ## 독립 구현과의 대조
 
-기준값이 둘 다 **같은 2014 소프트웨어에서 나왔으므로**, 그것이 틀린 자리는
-두 기준 어느 쪽으로도 드러나지 않는다. 그래서 셋째 눈으로 RDKit 과도
-대 본다 — 정의가 표준인 디스크립터만 고른다.
+**재현과 정확은 다른 말이다.** 위의 숫자는 2014 값을 그대로 낸다는 뜻이지,
+그 값이 옳다는 뜻이 아니다. 기준값이 둘 다 같은 소프트웨어에서 나왔으므로,
+그것이 틀린 자리는 두 기준 어느 쪽으로도 드러나지 않는다. 그래서 셋째 눈을
+붙인다 — Mordred 와 RDKit 이다.
 
 ```sh
-pip install rdkit                       # 빌드에는 필요 없다
-python3 tools/crosscheck_rdkit.py data/public/input.sdf > rdkit.tsv
-python3 -I tools/three_way.py out-public.tsv data/public/reference.sdf rdkit.tsv
+pip install rdkit mordredcommunity       # 빌드에는 필요 없다
+python3 tools/external_calc.py data/public/input.sdf > external.tsv
+python3 -I tools/crosscheck.py out-public.tsv data/public/reference.sdf external.tsv
 ```
 
-공개 세트 204 개에서 **19 종이 셋 다 전부 일치**한다 — 원자·결합·원소별
-개수 11 종과 `Chi_00`·`Chi_01`·`1st_Zagreb`·`2nd_Zagreb`·`Platt_number`·
-`Wiener_index` 다. 독립 구현이 같은 값을 내므로 이쪽은 받침이 든든하다.
+바깥에 같은 정의가 있을 만한 **598 종**을 올려 공개 세트 204 개에서 댔다
+(대조표는 `tools/external_map.py`). CATS·Benson·Salmon·Ammon·AlogP98·
+3D-RDF·WHIM·COMMA2 처럼 짝이 없는 계열은 애초에 올리지 못했다.
 
-나머지는 **정의가 갈린다.** 어느 쪽이 옳은지 함께 적는다.
+| 판정 | 종수 | 뜻 |
+|---|---|---|
+| 확증 | 78 | 우리 = 2014 = 바깥. 전 레코드에서 그렇다 |
+| 거저맞음 | 37 | 위와 같지만 기준값이 한 가지뿐이다 (대개 전부 0). 받침이 못 된다 |
+| 불일치 | 426 | 우리 = 2014 인데 바깥만 다르다 |
+| 섞임 | 33 | 레코드마다 갈린다. 전부 전하 모형(MPEOE vs Gasteiger)을 타는 것이다 |
+| 짝 없음 | 24 | 바깥 구현이 그 레코드에서 값을 못 냈다 |
+
+**`우리틀림` 은 0 이다** — 우리 값이 2014 과 다른데 바깥 구현은 2014 과
+같은 자리가 하나도 없다. 옮겨 적기가 어긋난 자리는 이 범위에서 보이지
+않는다.
+
+확증된 78 종의 내역은 이렇다.
+
+- Wildman-Crippen 원자형 개수 `SlogP_*` 21 종
+- 원소·결합·고리 크기 개수 `No_*` 16 종
+- 갈베스 위상 전하 지수 `Charge_index_01..10` 10 종
+- 연결성 지수 `Chi_*` 9 종 · `VChi_*` 9 종
+- E-state 원자형 합 `E_state_*` 5 종
+- `Wiener_index`, `1st_Zagreb`, `2nd_Zagreb`,
+  `Eccentric_connectivity_index`, `Graph_diameter`, `Graph_radius`,
+  `Graph_Petitjean`, `Kier_shape_01` 각 1 종
+
+### 갈린 곳에서 누가 맞나
 
 | 디스크립터 | 갈린 레코드 | 누가 맞나 |
 |---|---|---|
 | `No_Rings` | 6 / 204 | **2014 쪽**. 갈린 셋은 전부 다리걸친 고리계(아다만테인·퀴닌 등)이고, RDKit 의 대칭화 SSSR 이 순환 계수보다 많이 센다 |
 | `No_Aromatic_rings` | 8 / 204 | **RDKit 쪽**. 카페인처럼 축합 헤테로고리에서 2014 소프트웨어가 하나를 놓친다 (휘켈 규칙으로는 둘 다 방향족) |
+| `E_state_*` | 16~36 / 204 | **바깥 쪽**. 탄화수소에서는 셋이 같고, **헤테로 원자가 끼면 갈린다**. 3주기 원자(Si·P·S)에서 가장 크다 — 원자가 결합수 δv 의 정의가 다른 것으로 보인다 |
+| `3D_MoRSE_*` | 거의 전부 | 판정 보류. s 격자와 가중치 규격이 Mordred 와 아예 다르다 (상수배도 아니다) |
 | `No_Rotatable_bonds` | 56 / 204 | 판정 보류. 2014 쪽 배제 규칙이 Veber 정의보다 길다 — 정의 차이지 잘못이 아니다 |
-| `No_H_bond_donors`·`_acceptors` | 34 · 58 / 204 | 판정 보류. 2014 쪽 기준이 Lipinski 와 다르다 |
-| `Kier_alpha_01..03` | 100 · 116 · 200 / 204 | 판정 보류. alpha 보정 표가 서로 다른 것으로 보인다 |
-| `Balaban_index_JX` | 160 / 204 | 판정 보류. 같은 이름의 변형이 여럿이다 |
+| `No_H_bond_donors`·`_acceptors` | 34 · 62 / 204 | 판정 보류. 2014 쪽 기준이 Lipinski 와 다르다 |
+| `Kier_alpha_01..03` | 100 · 116 · 200 / 204 | 판정 보류. alpha 보정 표가 서로 다른 것으로 보인다. 보정 없는 `Kier_shape_01` 은 확증됐다 |
+| CPSA 계열·자기상관 | 다수 | 판정 보류. 2014 은 MPEOE 전하를, Mordred 는 Gasteiger 전하를 쓴다 |
+
+### `AI_*` 50 종은 정체를 모른다
+
+이름이 E-state 원자형과 같아서 그 합인 줄 알았는데 아니다. 에테인(CID 6324)
+에서 E-state 합은 **4** 이고 `E_state_SsCH3` 도 4 인데, `AI_SsCH3` 는 **3**
+이다. 2014 출력이 그렇고 우리도 그대로 따라간다. 무엇을 세는 값인지 아직
+모르므로, 쓰기 전에 직접 확인하기 바란다.
 
 ## 알려진 어긋남
 
@@ -187,6 +220,11 @@ python3 -I tools/three_way.py out-public.tsv data/public/reference.sdf rdkit.tsv
   `3D_AUTO_H_Estate` 의 수소–수소 쌍 제외. `public` 의 3D 레코드로 일부가
   열렸지만 전부는 아니다.
 - 두 세트 어디에도 없는 원소·구조는 여전히 판정할 수 없다.
+- **3,403 종 가운데 바깥 구현으로 옳음을 확인한 것은 78 종(2.3 %)뿐이다.**
+  나머지는 2014 값을 그대로 낸다는 것까지만 확인됐다. 3,000 종 넘는
+  디스크립터가 짝이 없거나(CATS·Benson·Salmon·Ammon·AlogP98·3D-RDF·
+  WHIM·COMMA2) 정의가 달라서 댈 수 없다. **쓰려는 디스크립터가 78 종
+  밖이라면, 그 값이 옳다는 받침은 이 저장소에 없다.**
 
 ## 구성
 
@@ -196,7 +234,7 @@ python3 -I tools/three_way.py out-public.tsv data/public/reference.sdf rdkit.tsv
 | `gsi/` | 계산 모듈. `sdf`·`mol`(분자 모델·고리) → `atomtype`·`ionize`(원자 코드) → 계열별 모듈 |
 | `gsi/*_table.cpp` | Benson·Salmon 그룹 기여, Ammon 결정밀도 상수표 |
 | `verify.py` | 기준값과의 대조 |
-| `tools/` | RDKit 과의 대조 (빌드에는 필요 없다) |
+| `tools/` | Mordred·RDKit 과의 대조 (빌드에는 필요 없다) |
 | `check.sh` | 두 기준값을 한 번에 돌리는 회귀 검사 |
 | `data/2014/` | 2014 입력과 출력 (판정 기준 — 고치지 않는다) |
 | `data/public/` | 공개 구조와 그 기준 출력 (같음) |
