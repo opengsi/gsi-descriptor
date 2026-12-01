@@ -1,4 +1,4 @@
-// 디스크립터 계산기 — 2014 소프트웨어 3.0 (2014) 출력 재현.
+// 디스크립터 계산기 — 2014 년 계산 결과 재현.
 //
 //     gsi-descriptors-calc <입력.sdf> [출력.tsv]
 //     gsi-descriptors-calc --dump-rings <입력.sdf> [출력.tsv]
