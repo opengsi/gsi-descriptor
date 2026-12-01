@@ -1,0 +1,4 @@
+*.o
+gsi-calc
+out.tsv
+__pycache__/

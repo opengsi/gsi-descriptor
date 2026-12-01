@@ -1,0 +1,21 @@
+gsi-calc
+Copyright 2014-2026 Young-Mook Kang <ymkang@magic.ai.kr>
+
+This product includes software developed by Young-Mook Kang.
+Licensed under the Apache License, Version 2.0 — see LICENSE.
+
+
+구성과 저작권
+-------------
+`main.cpp` · `gsi/` · `verify.py`
+    2014 소프트웨어 3.0 (2014) 의 디스크립터 계산을 C++17 로 구현한 소스와 검증
+    스크립트. 소스 86개에는 모두 아래 두 줄이 달려 있다.
+
+        Copyright 2014-2026 Young-Mook Kang <ymkang@magic.ai.kr>
+        SPDX-License-Identifier: Apache-2.0
+
+`data/2014/`
+    2014 소프트웨어 3.0 의 2014 년 입력(`tempSDF.sdf`) 과 출력(`output.sdf`).
+    저작권자는 위와 같고, 판정 기준이므로 고치지 않고 그대로 둔다.
+
+연락처는 ymkang@magic.ai.kr 이다.
