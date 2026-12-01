@@ -306,6 +306,29 @@ std::vector<int> ion_mark_init(const Mol& m) {
   return out;
 }
 
+// 결합 (a,b) 를 품은 고리가 등급 `cls` 인 다른 고리와 **융합**되어 있는가.
+// 고리 둘이 원자를 둘 이상 나눠 가지면 융합으로 본다 (변 하나를 공유).
+static bool fused_to_ringcls(const Mol& m, int a, int b, int cls) {
+  const auto& rings = m.rings();
+  for (size_t ri = 0; ri < rings.size(); ri++) {
+    bool ha = false, hb = false;
+    for (int v : rings[ri]) {
+      if (v == a) ha = true;
+      if (v == b) hb = true;
+    }
+    if (!ha || !hb) continue;
+    for (size_t rj = 0; rj < rings.size(); rj++) {
+      if (rj == ri || m.ringcls((int)rj) != cls) continue;
+      int shared = 0;
+      for (int v : rings[ri])
+        for (int w : rings[rj])
+          if (v == w) shared++;
+      if (shared >= 2) return true;
+    }
+  }
+  return false;
+}
+
 std::vector<int> aux_code_map(const Mol& m, const TypeCodes& tc) {
   const int n = (int)m.els().size();
   const auto& els = m.els();
@@ -327,9 +350,23 @@ std::vector<int> aux_code_map(const Mol& m, const TypeCodes& tc) {
   // 2014 출력과 어긋난다 — N·C 를 다 받아야 후보 39개 중 정확히 6개만
   // 걸린다. 트라이아졸(2014 레코드 10)에서는 N-H 에 붙은 N 이 아니라
   // 한 칸 건넌 N 이 받는다.
+  //
+  // 이 블록은 **옮겨 적은 것이 아니라 맞춰 넣은 것**이다. 원래 프로그램이
+  // 보조 코드 6 을 쓰는 자리는 두 원자가 모두 질소일 때뿐인데, 여기서
+  // 걸리는 분자는 전부 Q 가 탄소다. 그러니 그쪽의 진짜 규칙은 다른 데에
+  // 있고, 우리는 같은 결과를 내는 길을 따로 낸 셈이다.
   for (const auto& e : m.bonds()) {
     if (m.order(e.first, e.second) != 1) continue;
     if (m.bondcls(e.first, e.second) != 2) continue;
+    // 등급 2 고리가 **등급 3(피리딘형) 고리에 융합**되어 있으면 걸지
+    // 않는다. 퓨린이 이 경우인데, 2014 출력은 수소 없는 고리 N 을
+    // 공여자가 아니라 수용자로만 센다 — 독립 구현(RDKit)도 공여자를
+    // 하나로 센다. 융합이 없거나 상대가 등급 0·1(벤젠)·5(락탐)인 고리는
+    // 모두 걸린다 (2014 레코드 84·146·173, 공개 세트의 테오필린).
+    //
+    // 가른 근거가 퓨린 하나뿐이다. 등급 3 고리에 융합된 다른 아졸이
+    // 나오면 다시 봐야 한다.
+    if (fused_to_ringcls(m, e.first, e.second, 3)) continue;
     for (int t = 0; t < 2; t++) {
       const int P = t ? e.second : e.first, Q = t ? e.first : e.second;
       if (els[P] != "N") continue;

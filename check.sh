@@ -14,7 +14,7 @@ ROOT=$(cd "$(dirname "$0")" && pwd)
 cd "$ROOT"
 
 WANT_2014='전 레코드 일치 3366 / 3403 종'
-WANT_PUBLIC='전 레코드 일치 3072 / 3403 종'
+WANT_PUBLIC='전 레코드 일치 3110 / 3403 종'
 
 FAIL=0
 step() { printf '\n== %s\n' "$1"; }

@@ -7,8 +7,9 @@
 // 출력은 `레코드번호<TAB>태그<TAB>값` 세 열이다. 저장소의 검증
 // 스크립트가 이것을 2014 `output.sdf` 와 대조한다.
 //
-// `--dump-rings` 는 고리마다 `_ring<번호>` = 고리 등급을, `--dump-types`
-// 는 원자마다 `_type_code<번호>` · `_aux_code<번호>` · `_sulfonyl_o<번호>`
+// `--dump-rings` 는 고리마다 `_ring<번호>` = 고리 등급과
+// `_ringatoms<번호>` = 고리를 이루는 원자 번호를, `--dump-types` 는
+// 원자마다 `_type_code<번호>` · `_aux_code<번호>` · `_sulfonyl_o<번호>`
 // 등을 찍는다. 둘 다 출력 태그로 직접 드러나지 않는 중간값이라 어긋난
 // 디스크립터의 원인을 좁힐 때 쓴다.
 //
@@ -80,8 +81,14 @@ int main(int argc, char** argv) {
   for (size_t k = 0; k < recs.size(); k++) {
     gsi::Mol m(recs[k]);
     if (dump_rings) {
-      for (size_t ri = 0; ri < m.rings().size(); ri++)
+      for (size_t ri = 0; ri < m.rings().size(); ri++) {
         std::fprintf(out, "%zu\t_ring%zu\t%d\n", k, ri, m.ringcls((int)ri));
+        // 고리를 이루는 원자 번호. 고리끼리 어디서 붙었는지 보려면 필요하다
+        std::string mem;
+        for (int v : m.rings()[ri])
+          mem += (mem.empty() ? "" : ",") + std::to_string(v);
+        std::fprintf(out, "%zu\t_ringatoms%zu\t%s\n", k, ri, mem.c_str());
+      }
       continue;
     }
     if (dump_types) {
