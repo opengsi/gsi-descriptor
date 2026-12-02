@@ -244,7 +244,7 @@ python3 -I tools/crosscheck.py out-public.tsv data/public/reference.sdf external
 | `verify.py` | 기준값과의 대조 |
 | `tools/` | Mordred·RDKit 과의 대조 (빌드에는 필요 없다) |
 | `check.sh` | 두 기준값을 한 번에 돌리는 회귀 검사 |
-| `data/2014/` | 2014 입력과 출력 (판정 기준 — 고치지 않는다) |
+| `data/2014/` | 2014 입력과 출력 (판정 기준 — 값은 고치지 않는다) |
 | `data/public/` | 공개 구조와 그 기준 출력 (같음) |
 
 ## 라이선스

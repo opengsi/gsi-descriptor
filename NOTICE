@@ -19,7 +19,11 @@ https://github.com/opengsi
 
 `data/2014/`
     2014 년에 같은 저작권자가 만든 소프트웨어의 입력(`tempSDF.sdf`) 과
-    출력(`output.sdf`). 판정 기준이므로 고치지 않고 그대로 둔다.
+    출력(`output.sdf`). 판정 기준이므로 값은 고치지 않는다.
+
+    `output.sdf` 에서 레코드 머리글 둘째 줄(그 출력을 낸 프로그램의
+    이름이 찍히는 칸) 만 비웠다. 그 소프트웨어는 더 쓰지 않으므로 이름을
+    남기지 않는다. 원자·결합·디스크립터 값은 받은 그대로다.
 
 `data/public/`
     `input.sdf` 의 구조는 PubChem (미국 국립보건원 NCBI) 에서 받은 것이다.
@@ -37,7 +41,7 @@ https://github.com/opengsi
         https://pubchem.ncbi.nlm.nih.gov/
 
     `reference.sdf` 는 그 구조를 위 2014 년 소프트웨어에 넣어 2026 년에
-    받은 출력이다. 저작권자는 위와 같다. 역시 판정 기준이므로 고치지
-    않는다.
+    받은 출력이다. 저작권자는 위와 같다. 역시 판정 기준이라 값은 고치지
+    않고, `output.sdf` 와 같은 이유로 머리글 둘째 줄만 비웠다.
 
 연락처는 ymkang@magic.ai.kr 이다.
