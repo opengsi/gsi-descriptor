@@ -10,9 +10,9 @@ https://github.com/opengsi
 
 구성과 저작권
 -------------
-`main.cpp` · `gsi/` · `verify.py`
-    2014 년 계산 결과를 재현하는 디스크립터 계산 소스와 검증 스크립트.
-    소스 86개에는 모두 아래 두 줄이 달려 있다.
+`main.cpp` · `gsi/` · `verify.py` · `check.sh` · `tools/`
+    디스크립터 계산 소스와, 검증·대조 스크립트. 90개 파일 모두에 아래 두
+    줄이 달려 있다.
 
         Copyright 2014-2026 Young-Mook Kang <ymkang@magic.ai.kr>
         SPDX-License-Identifier: Apache-2.0
@@ -23,8 +23,16 @@ https://github.com/opengsi
 
 `data/public/`
     `input.sdf` 의 구조는 PubChem (미국 국립보건원 NCBI) 에서 받은 것이다.
-    PubChem 자료는 저작권 제한이 없다. 형식전하를 원자 블록에 옮겨 적은
-    것 말고는 받은 그대로다.
+    PubChem 자료는 저작권 제한이 없다. 받은 것에 손댄 곳은 두 군데다.
+
+      - 형식전하를 원자 블록의 전하 칸(37-39열) 에도 적었다. 2014
+        프로그램이 `M  CHG` 블록을 보지 않기 때문이다. `M  CHG` 는
+        지우지 않고 그대로 두었다.
+      - 데이터 블록과 `$$$$` 사이에 빈 줄을 넣었다. 레코드를 한 파일로
+        모으면서 빠뜨렸던 것인데, SDF 규격에 있어야 하는 줄이다. 없으면
+        규격을 엄격히 보는 파서가 레코드를 잘못 끊는다.
+
+    원자와 결합은 받은 그대로다.
 
         https://pubchem.ncbi.nlm.nih.gov/
 
